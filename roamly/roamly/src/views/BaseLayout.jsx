@@ -17,7 +17,7 @@ export default function BaseLayout() {
         position: "right", // `left`, `center` or `right`
         stopOnFocus: true, // Prevents dismissing of toast on hover
         style: {
-            background: "#D61313",
+          background: "#D61313",
         },
       }).showToast();
     }
@@ -28,7 +28,7 @@ export default function BaseLayout() {
   }
 
   return (
-    <div className="min-h-screen bg-[#fffbe6]">
+    <div className="bg-[#FAF8F2] min-h-screen">
       <Navbar />
       <main className="max-w-6xl mx-auto px-6 py-8">
         <Outlet />

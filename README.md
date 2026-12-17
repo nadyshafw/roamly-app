@@ -1,7 +1,5 @@
 # Roamly
-
 Roamly is a travel planner application designed to help users organize their trips and create personalized itineraries using AI. Users can manage their travel plans, generate activities, and explore destination information such as weather forecasts and photos.
-
 Tech Stack used to build this app:
 * Node.js
 * Express.js
@@ -13,38 +11,26 @@ Tech Stack used to build this app:
 * Gemini API
 * OpenWeatherMap API
 * Unsplash API
-
 &nbsp;
-
 ## Deployment
-
 > The Roamly API has been deployed and can be accessed publicly through the following domain.
-
 ```text
 DEPLOY USER URL = https://YOUR-DOMAIN.com
 ```
-
 ```text
 DEPLOY CLIENT URL = https://roamly-app-brown.vercel.app
 ```
-
 ```text
 BASE URL DEVELOPMENT = http://localhost:3000
 ```
-
 &nbsp;
-
 ## API Endpoints
-
 ### POST /regis
-
 > Register a new user.
-
 _Request Header_
 ```text
 no needed
 ```
-
 _Request Body_
 ```json
 {
@@ -54,25 +40,19 @@ _Request Body_
   "imgUrl": "https://example.com/photo.jpg"
 }
 ```
-
 _Response (201)_
 ```json
 {
   "message": "Succeed register user"
 }
 ```
-
 ---
-
 ### POST /login
-
 > Login using email and password.
-
 _Request Header_
 ```text
 no needed
 ```
-
 _Request Body_
 ```json
 {
@@ -80,68 +60,45 @@ _Request Body_
   "password": "password123"
 }
 ```
-
 _Response (200)_
 ```json
 {
   "access_token": "your_jwt_token"
 }
 ```
-
 ---
-
 ### POST /login-google
-
-> Login using Google authentication.
-
+> Login using Google authentication. The client sends the Google credential (ID token) in the `token` header with an empty request body. The server verifies the token using Google OAuth, creates or finds the user, and returns a JWT access token.
 _Request Header_
 ```text
 {
-  "token": "<Google credential>"
+  "token": "<Google credential (ID token)>"
 }
 ```
-
 _Request Body_
 ```text
-not needed
+not needed 
 ```
-
 _Response (200)_
 ```json
 {
   "access_token": "your_jwt_token"
 }
 ```
-
 ---
-
 ## TRIPS
-
-> All trip endpoints require authentication.
-
-_Request Header_
-```text
-{
-  "Authorization": "Bearer <your access token>"
-}
-```
-
 ### GET /trips
-
 > Get all trips belonging to the authenticated user.
-
 _Request Header_
 ```text
 {
   "Authorization": "Bearer <your access token>"
 }
 ```
-
 _Request Body_
 ```text
 not needed
 ```
-
 _Response (200)_
 ```json
 [
@@ -156,20 +113,15 @@ _Response (200)_
   }
 ]
 ```
-
 ---
-
 ### POST /trips
-
 > Create a new trip.
-
 _Request Header_
 ```text
 {
   "Authorization": "Bearer <your access token>"
 }
 ```
-
 _Request Body_
 ```json
 {
@@ -180,7 +132,6 @@ _Request Body_
   "budget": 3000000
 }
 ```
-
 _Response (201)_
 ```json
 {
@@ -195,25 +146,19 @@ _Response (201)_
   }
 }
 ```
-
 ---
-
 ### GET /trips/:id
-
 > Get a single trip and its activities based on the trip ID.
-
 _Request Header_
 ```text
 {
   "Authorization": "Bearer <your access token>"
 }
 ```
-
 _Request Body_
 ```text
 not needed
 ```
-
 _Response (200)_
 ```json
 {
@@ -235,20 +180,15 @@ _Response (200)_
   ]
 }
 ```
-
 ---
-
 ### PUT /trips/:id
-
 > Update an existing trip based on the trip ID.
-
 _Request Header_
 ```text
 {
   "Authorization": "Bearer <your access token>"
 }
 ```
-
 _Request Body_
 ```json
 {
@@ -259,7 +199,6 @@ _Request Body_
   "budget": 2500000
 }
 ```
-
 _Response (200)_
 ```json
 {
@@ -274,56 +213,41 @@ _Response (200)_
   }
 }
 ```
-
 ---
-
 ### DELETE /trips/:id
-
 > Delete an existing trip based on the trip ID.
-
 _Request Header_
 ```text
 {
   "Authorization": "Bearer <your access token>"
 }
 ```
-
 _Request Body_
 ```text
 not needed
 ```
-
 _Response (200)_
 ```json
 {
   "message": "Successfully delete trip"
 }
 ```
-
 ---
-
 ## ACTIVITIES
-
-> All activity endpoints require authentication.
-
 ### POST /trips/:tripId/generate
-
 > Generate a personalized itinerary using Gemini AI based on trip information.
-
 _Request Header_
 ```text
 {
   "Authorization": "Bearer <your access token>"
 }
 ```
-
 _Request Body_
 ```json
 {
   "style": "Adventure"
 }
 ```
-
 _Response (200)_
 ```json
 {
@@ -346,20 +270,15 @@ _Response (200)_
   ]
 }
 ```
-
 ---
-
 ### PUT /trips/:tripId/activities/:activityId
-
 > Update an activity based on its trip ID and activity ID.
-
 _Request Header_
 ```text
 {
   "Authorization": "Bearer <your access token>"
 }
 ```
-
 _Request Body_
 ```json
 {
@@ -368,59 +287,45 @@ _Request Body_
   "note": "Explore the beautiful rice terraces"
 }
 ```
-
 _Response (200)_
 ```json
 {
   "message": "Successfully update activity"
 }
 ```
-
 ---
-
 ### DELETE /trips/:tripId/activities/:activityId
-
 > Delete an activity based on its trip ID and activity ID.
-
 _Request Header_
 ```text
 {
   "Authorization": "Bearer <your access token>"
 }
 ```
-
 _Request Body_
 ```text
 not needed
 ```
-
 _Response (200)_
 ```json
 {
   "message": "Successfully delete activity"
 }
 ```
-
 ---
-
 ## EXTERNAL API FEATURES
-
 ### GET /trips/:id/weather
-
 > Get weather forecast based on the trip destination using OpenWeatherMap API.
-
 _Request Header_
 ```text
 {
   "Authorization": "Bearer <your access token>"
 }
 ```
-
 _Request Body_
 ```text
 not needed
 ```
-
 _Response (200)_
 ```json
 {
@@ -441,25 +346,19 @@ _Response (200)_
   ]
 }
 ```
-
 ---
-
 ### GET /trips/:id/photo
-
 > Get a destination photo based on the trip destination using Unsplash API.
-
 _Request Header_
 ```text
 {
   "Authorization": "Bearer <your access token>"
 }
 ```
-
 _Request Body_
 ```text
 not needed
 ```
-
 _Response (200)_
 ```json
 {

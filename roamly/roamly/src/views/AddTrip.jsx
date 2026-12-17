@@ -27,10 +27,10 @@ export default function AddTrip() {
         e.preventDefault();
         try {
             const { data } = await axios.post(`${baseUrl}/trips`, form, {
-                    headers: {
-                        Authorization: `Bearer ${localStorage.getItem("token")}`
-                    }
+                headers: {
+                    Authorization: `Bearer ${localStorage.getItem("token")}`
                 }
+            }
             );
 
             Toastify({
@@ -63,100 +63,108 @@ export default function AddTrip() {
         }
     }
 
+
     return (
-        <div className="max-w-xl mx-auto bg-white rounded-2xl shadow-sm p-6">
-            <h2 className="text-2xl font-bold text-amber-700">
-                Create New Trip
-            </h2>
+        <div className="bg-[#FAF8F2] min-h-screen">
+            <div className="max-w-xl mx-auto px-6">
 
-            <p className="text-gray-500 mt-1 mb-6">
-                Let's plan your next adventure!
-            </p>
+                {/* Form Card */}
+                <div className="bg-white rounded-2xl shadow-sm p-6 mt-15">
+                    <h2 className="text-2xl font-bold text-[#354638]">
+                        Create New Trip
+                    </h2>
 
-            <form onSubmit={handleSubmit} className="space-y-4">
+                    <p className="text-gray-500 mt-1 mb-6 text-sm">
+                        Let's plan your next adventure!
+                    </p>
 
-                <div>
-                    <label className="block text-sm font-medium mb-1">
-                        Destination
-                    </label>
-                    <input
-                        type="text"
-                        onChange={(e) => handleForm("destination", e.target.value)}
-                        placeholder="Example: Bali"
-                        required
-                        className="w-full border rounded-lg p-3 outline-none focus:border-amber-500"
-                    />
+                    <form onSubmit={handleSubmit} className="space-y-4">
+                        <div>
+                            <label className="block text-sm font-medium text-[#354638] mb-1">
+                                Destination
+                            </label>
+                            <input
+                                type="text"
+                                onChange={(e) => handleForm("destination", e.target.value)}
+                                placeholder="Example: Bali"
+                                required
+                                className="w-full border border-gray-200 rounded-lg p-3 outline-none focus:border-[#66745D] focus:ring-1 focus:ring-[#66745D] transition"
+                            />
+                        </div>
+
+                        <div>
+                            <label className="block text-sm font-medium text-[#354638] mb-1">
+                                Trip Title
+                            </label>
+                            <input
+                                type="text"
+                                onChange={(e) => handleForm("title", e.target.value)}
+                                placeholder="Example: My Summer Vacation"
+                                required
+                                className="w-full border border-gray-200 rounded-lg p-3 outline-none focus:border-[#66745D] focus:ring-1 focus:ring-[#66745D] transition"
+                            />
+                        </div>
+
+                        <div>
+                            <label className="block text-sm font-medium text-[#354638] mb-1">
+                                Duration (Days)
+                            </label>
+                            <input
+                                type="number"
+                                min="1"
+                                onChange={(e) => handleForm("days", +e.target.value)}
+                                placeholder="Example: 5"
+                                required
+                                className="w-full border border-gray-200 rounded-lg p-3 outline-none focus:border-[#66745D] focus:ring-1 focus:ring-[#66745D] transition"
+                            />
+                        </div>
+
+                        <div>
+                            <label className="block text-sm font-medium text-[#354638] mb-1">
+                                Start Date
+                            </label>
+                            <input
+                                type="date"
+                                onChange={(e) => handleForm("startDate", e.target.value)}
+                                required
+                                className="w-full border border-gray-200 rounded-lg p-3 outline-none focus:border-[#66745D] focus:ring-1 focus:ring-[#66745D] transition"
+                            />
+                        </div>
+
+                        <div>
+                            <label className="block text-sm font-medium text-[#354638] mb-1">
+                                Budget (Rp)
+                            </label>
+                            <input
+                                type="number"
+                                min="0"
+                                onChange={(e) => handleForm("budget", +e.target.value)}
+                                placeholder="Example: 2000000"
+                                required
+                                className="w-full border border-gray-200 rounded-lg p-3 outline-none focus:border-[#66745D] focus:ring-1 focus:ring-[#66745D] transition"
+                            />
+                        </div>
+
+                        {/* Buttons */}
+                        <div className="flex gap-3 pt-3">
+                            <Link
+                                to="/"
+                                className="flex-1 text-center border border-[#DDE2D5] py-3 rounded-lg text-[#354638] hover:bg-[#EEF0E9] transition"
+                            >
+                                Cancel
+                            </Link>
+
+                            <button
+                                type="submit"
+                                className="flex-1 bg-[#66745D] text-white py-3 rounded-lg hover:bg-[#354638] transition"
+                            >
+                                Create Trip
+                            </button>
+                        </div>
+                    </form>
                 </div>
-
-                <div>
-                    <label className="block text-sm font-medium mb-1">
-                        Trip Title
-                    </label>
-                    <input
-                        type="text"
-                        onChange={(e) => handleForm("title", e.target.value)}
-                        placeholder="Example: My Summer Vacation"
-                        required
-                        className="w-full border rounded-lg p-3 outline-none focus:border-amber-500"
-                    />
-                </div>
-
-                <div>
-                    <label className="block text-sm font-medium mb-1">
-                        Duration (Days)
-                    </label>
-                    <input
-                        type="number"
-                        min="1"
-                        onChange={(e) => handleForm("days", +e.target.value)}
-                        placeholder="Example: 5"
-                        required
-                        className="w-full border rounded-lg p-3 outline-none focus:border-amber-500"
-                    />
-                </div>
-
-                <div>
-                    <label className="block text-sm font-medium mb-1">
-                        Start Date
-                    </label>
-                    <input
-                        type="date"
-                        onChange={(e) => handleForm("startDate", e.target.value)}
-                        required
-                        className="w-full border rounded-lg p-3 outline-none focus:border-amber-500"
-                    />
-                </div>
-
-                <div>
-                    <label className="block text-sm font-medium mb-1">
-                        Budget (Rp)
-                    </label>
-                    <input
-                        type="number"
-                        min="0"
-                        onChange={(e) => handleForm("budget", +e.target.value)}
-                        placeholder="Example: 2000000"
-                        required
-                        className="w-full border rounded-lg p-3 outline-none focus:border-amber-500"
-                    />
-                </div>
-
-                <div className="flex gap-3 pt-2">
-                    <Link
-                        to="/"
-                        className="flex-1 text-center border border-gray-300 py-3 rounded-lg text-gray-600 hover:bg-gray-100"
-                    >
-                        Cancel
-                    </Link>
-
-                    <button
-                        type="submit"
-                        className="flex-1 bg-amber-500 text-white py-3 rounded-lg hover:bg-amber-600"
-                    >
-                        Create Trip
-                    </button>
-                </div>
-            </form>
+            </div>
         </div>
     );
+
 }

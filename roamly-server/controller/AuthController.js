@@ -1,6 +1,9 @@
 const { comparePass } = require('../helpers/bcrypt')
 const { signToken } = require('../helpers/jwt')
 const { User } = require('../models')
+const { OAuth2Client } = require('google-auth-library');
+const crypto = require('crypto');
+const client = new OAuth2Client();
 
 class AuthController {
     static async login(req, res, next) {
@@ -42,8 +45,6 @@ class AuthController {
 
     static async loginGoogle(req, res, next) {
         try {
-            const {OAuth2Client} = require('google-auth-library');
-            const client = new OAuth2Client();
             const { token } = req.headers
 
             const ticket = await client.verifyIdToken({
@@ -57,14 +58,15 @@ class AuthController {
                 throw ({ name: 'Login Error' })
             }
 
-            const [user, created] = await User.findOrCreate({
+            const [user] = await User.findOrCreate({
                 where: {
                     email: gPayload.email
                 },
                 defaults: {
                     username: gPayload.email,
                     email: gPayload.email,
-                    password: 'google_password'
+                    password: crypto.randomBytes(32).toString('hex')
+                    // crypto untuk bikin password secara acak ketika login lewat google 
                 },
             });
 

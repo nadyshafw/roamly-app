@@ -9,21 +9,19 @@ function Navbar() {
     }
 
     return (
-        <header className="bg-white shadow-sm">
-            <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-                <div className="flex items-center gap-6">
-                    <h1 className="text-xl font-bold text-amber-600">ROAMLY</h1>
-                    <p className="text-sm font-bold text-amber-400">HOME</p>
-                </div>
-
-                <p
+        <nav className="sticky top-0 z-50">
+            <div className="flex w-full border border-[#EEF0E9] justify-between bg-[#DDE2D5] px-10 py-5">
+                <h1 className="text-[#354638] font-serif font-semibold text-2xl">ROAMLY</h1>
+                <button
                     onClick={handleLogout}
-                    className="text-sm font-semibold text-gray-600 hover:text-amber-600 cursor-pointer"
+                    type="button"
+                    className="bg-[#66745D] text-white rounded-lg px-3 py-2 hover:bg-[#354638] transition duration-150"
                 >
-                    LOG OUT ➜]
-                </p>
+                    Log Out ➜]
+                </button>
             </div>
-        </header>
+        </nav>
+
     );
 }
 
