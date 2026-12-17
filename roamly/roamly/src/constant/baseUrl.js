@@ -1,3 +1,3 @@
-const baseUrl = "http://roamly.daaniysnadya.online"
+const baseUrl = "https://roamly.daaniysnadya.online"
 
 export default baseUrl
